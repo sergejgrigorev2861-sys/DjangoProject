@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { min-height: 100vh; display: flex; flex-direction: column; }
+        .wrapper { display: flex; flex-grow: 1; }
+        .sidebar { width: 250px; background-color: #212529; color: white; display: flex; flex-direction: column; }
+        .sidebar a { color: #ccc; text-decoration: none; padding: 10px 20px; display: block; }
+        .sidebar a:hover, .sidebar a.active { background-color: #0d6efd; color: white; }
+        .content { flex-grow: 1; padding: 40px; }
+    </style>
+</head>
+<body>
+    <header class="bg-dark text-white p-3 d-flex align-items-center">
+        <h4 class="mb-0 ms-3">B Меню</h4>
+    </header>
+    <div class="wrapper">
+        <aside class="sidebar p-3">
+            <nav class="nav flex-column mb-auto">
+                <a href="#">🏠 Главная</a>
+                <a href="#">📁 Категории</a>
+                <a href="#">🛒 Заказы</a>
+                <a href="#" class="active">✉️ Контакты</a>
+            </nav>
+            <div class="mt-auto border-top pt-3">
+                <a href="#">Профиль</a>
+                <a href="#">Выход</a>
+                <div class="mt-2 text-white">👤 Пользователь</div>
+            </div>
+        </aside>
+        <main class="content">
+            <h1 class="text-center mb-5">Контакты</h1>
+            <div class="row">
+                <div class="col-md-6">
+                    <form action="/" method="POST" class="border p-4 rounded bg-light shadow-sm">
+                        <div class="mb-3">
+                            <label for="name" class="form-label">Имя</label>
+                            <input type="text" class="form-control" id="name" name="name" placeholder="Введите ваше имя" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Почта</label>
+                            <input type="email" class="form-control" id="email" name="email" placeholder="example@mail.ru" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="message" class="form-label">Сообщение</label>
+                            <textarea class="form-control" id="message" name="message" rows="4" placeholder="Ваше сообщение..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Отправить</button>
+                    </form>
+                </div>
+                <div class="col-md-6">
+                    <h3>Наши контакты</h3>
+                    <p class="text-muted">Мы всегда рады помочь вам с выбором товара или ответить на любые вопросы. Наша служба поддержки работает ежедневно с 9:00 до 21:00.</p>
+                    <p class="text-muted">Вы также можете связаться с нами по телефону: <strong>8 (800) 555-35-35</strong> или написать на почту: <strong>support@shop.ru</strong>.</p>
+                    <p class="text-muted">Офис находится по адресу: г. Москва, ул. Ленина, д. 10. Ждем вас!</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <footer class="bg-dark text-white text-center p-3 mt-auto">
+        &copy; 2026 DjangoProject. Все права защищены.
+    </footer>
+</body>
+</html>
