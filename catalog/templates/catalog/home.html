@@ -16,6 +16,11 @@
                 <div class="card-header">
                     <h4 class="my-0 font-weight-normal">{{ product.name }}</h4>
                 </div>
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" class="card-img-top" alt="{{ product.name }}">
+                {% else %}
+                    <div class="bg-secondary text-white text-center py-5">Нет изображения</div>
+                {% endif %}
                 <div class="card-body">
                     <h1 class="card-title pricing-card-title">{{ product.price }} ₽</h1>
                     <p class="card-text">{{ product.description|truncatechars:100 }}</p>
