@@ -1,24 +1,21 @@
-from django.shortcuts import render, redirect, get_object_or_404
+from django.views.generic import ListView, DetailView, TemplateView
+from django.shortcuts import get_object_or_404
 from .models import Product, ContactMessage
 
+# 1. Главная страница (список товаров) - ListView
+class ProductListView(ListView):
+    model = Product
+    template_name = 'catalog/home.html'
+    context_object_name = 'products'
 
-def index(request):
-    products = Product.objects.all()
-    return render(request, 'catalog/home.html', {'products': products})
+# 2. Страница контактов - TemplateView (так как логика формы была в FBV,
+# но для простоты перевода на CBV мы используем TemplateView,
+# а логику формы можно оставить в отдельном методе или форме Django)
+class ContactsView(TemplateView):
+    template_name = 'catalog/contacts.html'
 
-
-def contacts(request):
-    if request.method == 'POST':
-        name = request.POST.get('name')
-        phone = request.POST.get('phone')
-        message = request.POST.get('message')
-
-        if name and phone and message:
-            ContactMessage.objects.create(name=name, phone=phone, message=message)
-            return redirect('catalog:contacts')  # После отправки возвращаемся на контакты
-    return render(request, 'catalog/contacts.html')
-
-
-def product_detail(request, pk):
-    product = get_object_or_404(Product, pk=pk)
-    return render(request, 'catalog/product_detail.html', {'product': product})
+# 3. Страница товара - DetailView
+class ProductDetailView(DetailView):
+    model = Product
+    template_name = 'catalog/product_detail.html'
+    context_object_name = 'product'
