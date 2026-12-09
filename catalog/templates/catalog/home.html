@@ -9,6 +9,10 @@
 </div>
 
 <div class="container">
+    <div class="mb-4">
+        <a href="{% url 'catalog:product_create' %}" class="btn btn-primary">Добавить товар</a>
+    </div>
+
     <div class="row text-center">
         {% for product in products %}
         <div class="col-3">
@@ -25,6 +29,10 @@
                     <h1 class="card-title pricing-card-title">{{ product.price }} ₽</h1>
                     <p class="card-text">{{ product.description|truncatechars:100 }}</p>
                     <a href="{% url 'catalog:product_detail' product.pk %}" class="btn btn-lg btn-block btn-outline-primary">Купить</a>
+                    <div class="mt-2">
+                        <a href="{% url 'catalog:product_update' product.pk %}" class="btn btn-sm btn-warning">Ред.</a>
+                        <a href="{% url 'catalog:product_delete' product.pk %}" class="btn btn-sm btn-danger">Удалить</a>
+                    </div>
                 </div>
             </div>
         </div>
