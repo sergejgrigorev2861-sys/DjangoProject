@@ -2,4 +2,15 @@
     <a class="p-2 btn btn-outline-primary" href="{% url 'catalog:index' %}">Каталог</a>
     <a class="p-2 btn btn-outline-primary" href="{% url 'blog:blog_list' %}">Блог</a>
     <a class="p-2 btn btn-outline-primary" href="{% url 'catalog:contacts' %}">Контакты</a>
+
+    {% if user.is_authenticated %}
+        <span class="p-2">Привет, {{ user.username }}!</span>
+        <form method="post" action="{% url 'users:logout' %}" style="display:inline;">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-outline-danger">Выйти</button>
+        </form>
+    {% else %}
+        <a class="p-2 btn btn-outline-success" href="{% url 'users:login' %}">Войти</a>
+        <a class="p-2 btn btn-outline-primary" href="{% url 'users:register' %}">Регистрация</a>
+    {% endif %}
 </nav>
