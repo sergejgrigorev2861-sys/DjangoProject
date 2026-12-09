@@ -6,7 +6,8 @@ from django.conf.urls.static import static
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', include('catalog.urls')),
-    path('blogs/', include('blog.urls')),  # Подключаем блог
+    path('blogs/', include('blog.urls')),
+    path('users/', include('users.urls')),# Подключаем блог
 ]
 
 if settings.DEBUG:

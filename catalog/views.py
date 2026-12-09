@@ -3,6 +3,7 @@ from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
 from .models import Product, ContactMessage
 from .forms import ProductForm
+from django.contrib.auth.mixins import LoginRequiredMixin
 
 # 1. Главная страница (список товаров) - ListView
 class ProductListView(ListView):
@@ -21,21 +22,21 @@ class ProductDetailView(DetailView):
     context_object_name = 'product'
 
 # 4. Создание продукта - CreateView
-class ProductCreateView(CreateView):
+class ProductCreateView(LoginRequiredMixin, CreateView):
     model = Product
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
     success_url = reverse_lazy('catalog:index')
 
 # 5. Редактирование продукта - UpdateView
-class ProductUpdateView(UpdateView):
+class ProductUpdateView(LoginRequiredMixin, UpdateView):
     model = Product
     form_class = ProductForm
     template_name = 'catalog/product_form.html'
     success_url = reverse_lazy('catalog:index')
 
 # 6. Удаление продукта - DeleteView
-class ProductDeleteView(DeleteView):
+class ProductDeleteView(LoginRequiredMixin, DeleteView):
     model = Product
     template_name = 'catalog/product_confirm_delete.html'
     success_url = reverse_lazy('catalog:index')
