@@ -37,9 +37,14 @@ class ProductDetailView(DetailView):
     template_name = 'catalog/product_detail.html'
     context_object_name = 'product'
 
-    @method_decorator(cache_page(60 * 15))  # Кеш на 15 минут
-    def dispatch(self, *args, **kwargs):
-        return super().dispatch(*args, **kwargs)
+    def get_object(self, queryset=None):
+        product_id = self.kwargs.get('pk')
+        cache_key = f'product_detail_{product_id}'
+        product = cache.get(cache_key)
+        if product is None:
+            product = super().get_object(queryset)
+            cache.set(cache_key, product, 60 * 15) # Кеш на 15 минут
+        return product
 
 # 4. Создание продукта - CreateView
 class ProductCreateView(LoginRequiredMixin, CreateView):
