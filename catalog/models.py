@@ -1,4 +1,7 @@
 from django.db import models
+from django.db.models.signals import post_save, post_delete
+from django.dispatch import receiver
+from django.core.cache import cache
 
 class Category(models.Model):
     name = models.CharField(max_length=100, verbose_name='Наименование')
@@ -46,3 +49,18 @@ class ContactMessage(models.Model):
     class Meta:
         verbose_name = 'Сообщение'
         verbose_name_plural = 'Сообщения'
+
+@receiver(post_save, sender=Product)
+def clear_product_cache(sender, instance, **kwargs):
+    # Очищаем кеш конкретного продукта и списка продуктов
+    cache.delete(f'product_detail_{instance.pk}')
+    cache.delete('products_list')
+    # Очищаем кеш категории, к которой относится продукт
+    cache.delete(f'category_{instance.category.pk}')
+
+@receiver(post_delete, sender=Product)
+def clear_product_cache_on_delete(sender, instance, **kwargs):
+    cache.delete(f'product_detail_{instance.pk}')
+    cache.delete('products_list')
+    cache.delete(f'category_{instance.category.pk}')
+
