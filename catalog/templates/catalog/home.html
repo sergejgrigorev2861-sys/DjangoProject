@@ -30,6 +30,9 @@
                 <div class="card-body">
                     <h1 class="card-title pricing-card-title">{{ product.price }} ₽</h1>
                     <p class="card-text">{{ product.description|truncatechars:100 }}</p>
+                    <p class="card-text">
+                        <small class="text-muted">Категория: <a href="{% url 'catalog:category_products' product.category.pk %}">{{ product.category.name }}</a></small>
+                    </p>
                     <a href="{% url 'catalog:product_detail' product.pk %}" class="btn btn-lg btn-block btn-outline-primary">Купить</a>
                     {% if user == product.owner or perms.catalog.can_unpublish_product %}
                         <div class="mt-2">

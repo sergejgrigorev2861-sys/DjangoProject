@@ -6,12 +6,26 @@ from .forms import ProductForm
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.core.exceptions import PermissionDenied
 from django.contrib.auth.mixins import PermissionRequiredMixin
+from django.utils.decorators import method_decorator
+from django.views.decorators.cache import cache_page
+from .services import get_products_by_category
+from django.core.cache import cache
 
 # 1. Главная страница (список товаров) - ListView
 class ProductListView(ListView):
     model = Product
     template_name = 'catalog/home.html'
     context_object_name = 'products'
+
+    def get_queryset(self):
+        # Пытаемся получить список продуктов из кеша
+        products = cache.get('products_list')
+        if products is None:
+            # Если в кеше нет, делаем запрос к БД
+            products = Product.objects.all()
+            # Сохраняем в кеш на 15 минут
+            cache.set('products_list', products, 60 * 15)
+        return products
 
 # 2. Страница контактов - TemplateView
 class ContactsView(TemplateView):
@@ -22,6 +36,10 @@ class ProductDetailView(DetailView):
     model = Product
     template_name = 'catalog/product_detail.html'
     context_object_name = 'product'
+
+    @method_decorator(cache_page(60 * 15))  # Кеш на 15 минут
+    def dispatch(self, *args, **kwargs):
+        return super().dispatch(*args, **kwargs)
 
 # 4. Создание продукта - CreateView
 class ProductCreateView(LoginRequiredMixin, CreateView):
@@ -60,3 +78,22 @@ class ProductDeleteView(LoginRequiredMixin, DeleteView):
         if request.user != product.owner and not request.user.has_perm('catalog.delete_product'):
             raise PermissionDenied
         return super().dispatch(request, *args, **kwargs)
+
+class CategoryProductsView(ListView):
+    model = Product
+    template_name = 'catalog/category_products.html'
+    context_object_name = 'products'
+
+    def get_queryset(self):
+        category_id = self.kwargs.get('category_id')
+        cache_key = f'category_{category_id}'
+        products = cache.get(cache_key)
+        if products is None:
+            products = get_products_by_category(category_id)
+            cache.set(cache_key, products, 60 * 15)  # TTL 15 минут
+        return products
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['category_id'] = self.kwargs.get('category_id')
+        return context
